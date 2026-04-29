@@ -1,0 +1,20 @@
+---
+- name: Basic service automation
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Install OpenSSH server
+      apt:
+        name: openssh-server
+        state: present
+
+    - name: Start SSH service
+      service:
+        name: ssh
+        state: started
+
+    - name: Enable SSH service
+      service:
+        name: ssh
+        enabled: yes
